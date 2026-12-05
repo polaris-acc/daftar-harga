@@ -11,7 +11,7 @@
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #0d1b2a;
     padding: 12px;
-    padding-bottom: 90px; /* ruang untuk toolbar sticky */
+    padding-bottom: 140px; /* ruang untuk toolbar sticky */
     min-height: 100vh;
   }
 
@@ -29,6 +29,7 @@
     z-index: 100;
     box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
     border-top: 1px solid rgba(252,163,17,0.3);
+    flex-wrap: wrap;
   }
   .btn {
     flex: 1;
@@ -44,11 +45,17 @@
     transition: 0.2s;
     box-shadow: 0 4px 10px rgba(252,163,17,0.3);
     touch-action: manipulation;
+    min-width: 100px;
   }
   .btn:active { transform: scale(0.97); }
   .btn.secondary {
     background: #4ade80;
     box-shadow: 0 4px 10px rgba(74,222,128,0.3);
+  }
+  .btn.primary {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(59,130,246,0.3);
   }
   .btn:disabled { opacity: 0.6; cursor: wait; }
 
@@ -160,6 +167,86 @@
     opacity: 1;
   }
 
+  /* ===== MODAL SIMULASI ===== */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .modal.active {
+    display: flex;
+  }
+  .modal-content {
+    background: #1b263b;
+    border: 2px solid #fca311;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    color: #fff;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #334;
+    padding-bottom: 10px;
+  }
+  .modal-header h2 { font-size: 18px; color: #fca311; }
+  .btn-tutup { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  
+  .simulasi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .simulasi-form select, .simulasi-form input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #334;
+    background: #0d1b2a;
+    color: #fff;
+    font-size: 14px;
+  }
+  .simulasi-form label { font-size: 13px; color: #ccc; }
+  .btn-tambah { background: #3b82f6; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+
+  .keranjang-list {
+    margin-bottom: 15px;
+    border-top: 1px solid #334;
+    padding-top: 10px;
+    font-size: 13px;
+  }
+  .keranjang-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #445;
+  }
+  .keranjang-item span { color: #fff; }
+  .keranjang-item .subtotal { color: #4ade80; font-weight: bold; }
+  .btn-hapus { background: #ef4444; color: #fff; border: none; padding: 2px 6px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-left: 10px; }
+
+  .total-box {
+    background: rgba(74,222,128,0.1);
+    border: 1px solid #4ade80;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: right;
+    font-size: 16px;
+    font-weight: bold;
+    color: #4ade80;
+  }
+
   /* ===== HP: 1 KOLOM ===== */
   @media (max-width: 700px) {
     .poster { padding: 14px; border-width: 2px; }
@@ -167,13 +254,13 @@
     .header h1 { font-size: 20px; }
     .provider h2 { font-size: 13px; }
     .item { font-size: 12px; }
-    .btn { font-size: 13px; padding: 14px 8px; }
+    .btn { font-size: 12px; padding: 12px 8px; min-width: 80px; }
   }
 
   /* ===== PRINT ===== */
   @media print {
     body { background: #fff; padding: 0; }
-    .toolbar, .notif { display: none !important; }
+    .toolbar, .notif, .modal { display: none !important; }
     .poster {
       box-shadow: none;
       border-color: #000;
@@ -193,11 +280,14 @@
 </head>
 <body>
 
+<!-- TOMBOL AKSI -->
 <div class="toolbar">
-  <button class="btn secondary" onclick="downloadImage()" id="btnDownload">📥 SIMPAN GAMBAR</button>
-  <button class="btn" onclick="window.print()">🖨️ PRINT/PDF</button>
+  <button class="btn primary" onclick="bukaModal()">SIMULASI PESANAN</button>
+  <button class="btn secondary" onclick="downloadImage()" id="btnDownload">SIMPAN GAMBAR</button>
+  <button class="btn" onclick="window.print()">PRINT/PDF</button>
 </div>
 
+<!-- POSTER -->
 <div class="poster" id="poster">
   <div class="header">
     <h1>LIST HARGA VOUCHER</h1>
@@ -237,7 +327,7 @@
         <div class="item"><span class="nama"><b>6GB</b> (1 Hari)</span><span class="harga">Rp 8.000</span></div>
         <div class="item"><span class="nama"><b>7GB</b> (2 Hari)</span><span class="harga">Rp 12.000</span></div>
         <div class="item"><span class="nama"><b>5GB</b> (3 Hari)</span><span class="harga">Rp 12.900</span></div>
-        <div class="item"><span class="nama"><b>13GB</b> (3 Hari)</span><span class="harga">Rp 17.500</span></div>
+        <div class="item"><span class="nama"><b>13GB</b> (3 Hari)</span><span class="harga">Rp 18.000</span></div>
         <div class="item"><span class="nama"><b>5GB</b> (5 Hari)</span><span class="harga">Rp 14.900</span></div>
         <div class="item"><span class="nama"><b>9GB</b> (5 Hari)</span><span class="harga">Rp 17.100</span></div>
         <div class="item"><span class="nama"><b>17GB</b> (5 Hari)</span><span class="harga">Rp 24.600</span></div>
@@ -303,21 +393,236 @@
   <div class="footer">HARGA DAPAT BERUBAH SEWAKTU-WAKTU</div>
 </div>
 
-<div class="notif" id="notif">✅ Gambar berhasil diunduh!</div>
+<!-- MODAL SIMULASI -->
+<div class="modal" id="modalSimulasi">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Simulasi Pesanan</h2>
+      <button class="btn-tutup" onclick="tutupModal()">X</button>
+    </div>
+    
+    <div class="simulasi-form">
+      <label>Pilih Provider:</label>
+      <select id="selectProvider" onchange="updatePaket()">
+        <option value="">-- Pilih Provider --</option>
+      </select>
+      
+      <label>Pilih Paket:</label>
+      <select id="selectPaket">
+        <option value="">-- Pilih Paket --</option>
+      </select>
+
+      <label>Jumlah (pcs):</label>
+      <input type="number" id="inputJumlah" min="1" value="1">
+
+      <button class="btn-tambah" onclick="tambahKeKeranjang()">Tambah ke Keranjang</button>
+    </div>
+
+    <div class="keranjang-list" id="listKeranjang">
+      <!-- Item pesanan akan muncul di sini -->
+    </div>
+
+    <div class="total-box">
+      TOTAL: Rp <span id="totalHarga">0</span>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif">Berhasil ditambahkan!</div>
 
 <script>
+// DATABASE HARGA UNTUK SIMULASI
+const database = {
+  "Telkomsel": [
+    { nama: "7GB 1 Hari", harga: 8300 },
+    { nama: "7GB 2 Hari", harga: 11000 },
+    { nama: "7GB 3 Hari", harga: 13300 },
+    { nama: "7GB 5 Hari", harga: 15400 },
+    { nama: "11GB 7 Hari", harga: 28200 },
+    { nama: "10GB 28 Hari", harga: 43000 },
+    { nama: "18GB 28 Hari", harga: 55000 },
+    { nama: "By.U 9GB 3 Hari", harga: 13000 },
+    { nama: "By.U 10GB 5 Hari", harga: 14500 }
+  ],
+  "3 (Tri)": [
+    { nama: "6GB 1 Hari", harga: 8900 },
+    { nama: "6GB 3 Hari", harga: 14100 },
+    { nama: "10GB 5 Hari", harga: 18700 },
+    { nama: "12GB 5 Hari", harga: 20500 },
+    { nama: "15GB 7 Hari", harga: 24100 },
+    { nama: "10GB 28 Hari", harga: 37000 },
+    { nama: "42GB 28 Hari", harga: 84000 },
+    { nama: "AON 8GB", harga: 32000 }
+  ],
+  "Axis": [
+    { nama: "6GB 1 Hari", harga: 8000 },
+    { nama: "7GB 2 Hari", harga: 12000 },
+    { nama: "5GB 3 Hari", harga: 12900 },
+    { nama: "13GB 3 Hari", harga: 18000 },
+    { nama: "5GB 5 Hari", harga: 14900 },
+    { nama: "9GB 5 Hari", harga: 17100 },
+    { nama: "17GB 5 Hari", harga: 24600 },
+    { nama: "25GB 5 Hari", harga: 27500 },
+    { nama: "16GB 7 Hari", harga: 27500 },
+    { nama: "33GB 7 Hari", harga: 36500 },
+    { nama: "15GB 14 Hari", harga: 37200 },
+    { nama: "33GB 14 Hari", harga: 55000 },
+    { nama: "40GB 14 Hari", harga: 69500 },
+    { nama: "7GB 28 Hari", harga: 33600 },
+    { nama: "23GB 28 Hari", harga: 59500 },
+    { nama: "30GB 28 Hari", harga: 68500 },
+    { nama: "45GB 28 Hari", harga: 80500 }
+  ],
+  "Indosat (IM3)": [
+    { nama: "4GB 5 Hari", harga: 14200 },
+    { nama: "8GB 2 Hari", harga: 11500 },
+    { nama: "10GB 5 Hari", harga: 19100 },
+    { nama: "13GB 7 Hari", harga: 23600 }
+  ],
+  "XL": [
+    { nama: "6GB 3 Hari", harga: 13100 },
+    { nama: "6GB 7 Hari", harga: 19300 },
+    { nama: "10GB 7 Hari", harga: 24100 },
+    { nama: "7GB 28 Hari", harga: 33700 },
+    { nama: "16GB 28 Hari", harga: 46200 },
+    { nama: "20GB 28 Hari", harga: 55000 },
+    { nama: "40GB 28 Hari", harga: 72000 }
+  ],
+  "Smartfren": [
+    { nama: "4GB FULL 3 Hari", harga: 10700 },
+    { nama: "6GB FULL 7 Hari", harga: 17200 },
+    { nama: "Unlimited 1GB 7 Hari", harga: 17700 },
+    { nama: "Unlimited 2GB 7 Hari", harga: 23200 },
+    { nama: "4GB FULL 14 Hari", harga: 21000 },
+    { nama: "7GB FULL 28 Hari", harga: 34000 },
+    { nama: "Unlimited 1GB", harga: 65500 },
+    { nama: "Unlimited 2GB", harga: 85500 }
+  ],
+  "Kartu Perdana 3GB": [
+    { nama: "Telkomsel 3GB", harga: 30000 },
+    { nama: "By.U 3GB", harga: 25000 },
+    { nama: "Indosat 3GB", harga: 18000 },
+    { nama: "Tri Happy 3GB", harga: 18000 },
+    { nama: "AXIS 3GB", harga: 18000 },
+    { nama: "XL 3GB", harga: 18000 },
+    { nama: "Smartfren 3GB", harga: 18000 }
+  ]
+};
+
+let keranjang = [];
+
+// Inisialisasi Modal dan Dropdown
+function bukaModal() {
+  const selectProv = document.getElementById('selectProvider');
+  if (selectProv.options.length <= 1) {
+    for (let provider in database) {
+      let opt = document.createElement('option');
+      opt.value = provider;
+      opt.innerHTML = provider;
+      selectProv.appendChild(opt);
+    }
+  }
+  document.getElementById('modalSimulasi').classList.add('active');
+}
+
+function tutupModal() {
+  document.getElementById('modalSimulasi').classList.remove('active');
+}
+
+function updatePaket() {
+  const provider = document.getElementById('selectProvider').value;
+  const selectPaket = document.getElementById('selectPaket');
+  selectPaket.innerHTML = '<option value="">-- Pilih Paket --</option>';
+  
+  if (provider && database[provider]) {
+    database[provider].forEach((paket, index) => {
+      let opt = document.createElement('option');
+      opt.value = index; // Simpan index untuk mengambil objek
+      opt.innerHTML = `${paket.nama} - Rp ${paket.harga.toLocaleString('id-ID')}`;
+      selectPaket.appendChild(opt);
+    });
+  }
+}
+
+function tambahKeKeranjang() {
+  const provider = document.getElementById('selectProvider').value;
+  const paketIndex = document.getElementById('selectPaket').value;
+  const jumlah = parseInt(document.getElementById('inputJumlah').value);
+
+  if (!provider || paketIndex === "" || jumlah < 1) {
+    alert("Mohon lengkapi pilihan dan jumlah pesanan Anda.");
+    return;
+  }
+
+  const paket = database[provider][paketIndex];
+  const subtotal = paket.harga * jumlah;
+
+  keranjang.push({
+    id: Date.now(),
+    provider: provider,
+    nama: paket.nama,
+    harga: paket.harga,
+    jumlah: jumlah,
+    subtotal: subtotal
+  });
+
+  renderKeranjang();
+  
+  // Tampilkan notif kecil
+  const notif = document.getElementById('notif');
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 2000);
+}
+
+function hapusItem(id) {
+  keranjang = keranjang.filter(item => item.id !== id);
+  renderKeranjang();
+}
+
+function renderKeranjang() {
+  const list = document.getElementById('listKeranjang');
+  const totalEl = document.getElementById('totalHarga');
+  list.innerHTML = '';
+  
+  let total = 0;
+
+  if (keranjang.length === 0) {
+    list.innerHTML = '<div style="text-align:center; color:#888; padding:10px;">Belum ada pesanan.</div>';
+  } else {
+    keranjang.forEach(item => {
+      total += item.subtotal;
+      let div = document.createElement('div');
+      div.className = 'keranjang-item';
+      div.innerHTML = `
+        <div>
+          <span>${item.provider} - ${item.nama}</span><br>
+          <small>${item.jumlah} x Rp ${item.harga.toLocaleString('id-ID')}</small>
+        </div>
+        <div style="display:flex; align-items:center;">
+          <span class="subtotal">Rp ${item.subtotal.toLocaleString('id-ID')}</span>
+          <button class="btn-hapus" onclick="hapusItem(${item.id})">Hapus</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  totalEl.innerText = total.toLocaleString('id-ID');
+}
+
+
+// ====== FUNGSI SIMPAN GAMBAR ======
 function downloadImage() {
   const poster = document.getElementById('poster');
   const btn = document.getElementById('btnDownload');
   const originalText = btn.textContent;
 
-  btn.textContent = '⏳ MEMPROSES...';
+  btn.textContent = 'MEMPROSES...';
   btn.disabled = true;
 
-  // Menggunakan windowWidth untuk memaksa layout desktop (2 kolom) saat dirender
   html2canvas(poster, {
-    scale: 4,            // Resolusi tinggi
-    windowWidth: 1024,   // Memaksa viewport desktop agar CSS media query mobile tidak aktif
+    scale: 4,            
+    windowWidth: 1024,   
     backgroundColor: '#0d1b2a',
     useCORS: true,
     logging: false,
@@ -361,9 +666,6 @@ function fallbackDownload(canvas, filename) {
 function finish(btn, originalText) {
   btn.textContent = originalText;
   btn.disabled = false;
-  const notif = document.getElementById('notif');
-  notif.classList.add('show');
-  setTimeout(() => notif.classList.remove('show'), 2500);
 }
 </script>
 
