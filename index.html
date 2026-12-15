@@ -11,7 +11,7 @@
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #0d1b2a;
     padding: 12px;
-    padding-bottom: 140px; /* ruang untuk toolbar sticky */
+    padding-bottom: 140px;
     min-height: 100vh;
   }
 
@@ -178,9 +178,7 @@
     align-items: center;
     padding: 20px;
   }
-  .modal.active {
-    display: flex;
-  }
+  .modal.active { display: flex; }
   .modal-content {
     background: #1b263b;
     border: 2px solid #fca311;
@@ -247,7 +245,6 @@
     color: #4ade80;
   }
 
-  /* ===== HP: 1 KOLOM ===== */
   @media (max-width: 700px) {
     .poster { padding: 14px; border-width: 2px; }
     .dua-kolom { grid-template-columns: 1fr; gap: 12px; }
@@ -257,7 +254,6 @@
     .btn { font-size: 12px; padding: 12px 8px; min-width: 80px; }
   }
 
-  /* ===== PRINT ===== */
   @media print {
     body { background: #fff; padding: 0; }
     .toolbar, .notif, .modal { display: none !important; }
@@ -280,14 +276,12 @@
 </head>
 <body>
 
-<!-- TOMBOL AKSI -->
 <div class="toolbar">
   <button class="btn primary" onclick="bukaModal()">SIMULASI PESANAN</button>
   <button class="btn secondary" onclick="downloadImage()" id="btnDownload">SIMPAN GAMBAR</button>
   <button class="btn" onclick="window.print()">PRINT/PDF</button>
 </div>
 
-<!-- POSTER -->
 <div class="poster" id="poster">
   <div class="header">
     <h1>LIST HARGA VOUCHER</h1>
@@ -312,11 +306,11 @@
 
       <div class="provider">
         <h2>3 (TRI)</h2>
-        <div class="item"><span class="nama"><b>6GB</b> (1 Hari)</span><span class="harga">Rp 8.900</span></div>
+        <div class="item"><span class="nama"><b>10GB</b> (1 Hari)</span><span class="harga">Rp 8.900</span></div>
         <div class="item"><span class="nama"><b>6GB</b> (3 Hari)</span><span class="harga">Rp 13.900</span></div>
         <div class="item"><span class="nama"><b>10GB</b> (5 Hari)</span><span class="harga">Rp 18.700</span></div>
         <div class="item"><span class="nama"><b>12GB</b> (5 Hari)</span><span class="harga">Rp 20.500</span></div>
-        <div class="item"><span class="nama"><b>15GB</b> (7 Hari)</span><span class="harga">Rp 24.100</span></div>
+        <div class="item"><span class="nama"><b>15GB</b> (7 Hari)</span><span class="harga">Rp 24.000</span></div>
         <div class="item"><span class="nama"><b>10GB</b> (28 Hari)</span><span class="harga">Rp 37.000</span></div>
         <div class="item"><span class="nama"><b>42GB</b> (28 Hari)</span><span class="harga">Rp 84.000</span></div>
         <div class="item"><span class="nama"><b>AON 8GB</b></span><span class="harga">Rp 32.000</span></div>
@@ -324,22 +318,22 @@
 
       <div class="provider">
         <h2>AXIS</h2>
-        <div class="item"><span class="nama"><b>6GB</b> (1 Hari)</span><span class="harga">Rp 8.000</span></div>
-        <div class="item"><span class="nama"><b>7GB</b> (2 Hari)</span><span class="harga">Rp 11.600</span></div>
+        <div class="item"><span class="nama"><b>10GB</b> (1 Hari)</span><span class="harga">Rp 8.400</span></div>
+        <div class="item"><span class="nama"><b>10GB</b> (2 Hari)</span><span class="harga">Rp 11.600</span></div>
         <div class="item"><span class="nama"><b>7GB</b> (3 Hari)</span><span class="harga">Rp 13.000</span></div>
-        <div class="item"><span class="nama"><b>13GB</b> (3 Hari)</span><span class="harga">Rp 18.000</span></div>
+        <div class="item"><span class="nama"><b>13GB</b> (3 Hari)</span><span class="harga">Rp 18.500</span></div>
         <div class="item"><span class="nama"><b>7GB</b> (5 Hari)</span><span class="harga">Rp 14.900</span></div>
-        <div class="item"><span class="nama"><b>9GB</b> (5 Hari)</span><span class="harga">Rp 16.700</span></div>
-        <div class="item"><span class="nama"><b>17GB</b> (5 Hari)</span><span class="harga">Rp 24.600</span></div>
+        <div class="item"><span class="nama"><b>10GB</b> (5 Hari)</span><span class="harga">Rp 16.500</span></div>
+        <div class="item"><span class="nama"><b>17GB</b> (5 Hari)</span><span class="harga">Rp 24.800</span></div>
         <div class="item"><span class="nama"><b>25GB</b> (5 Hari)</span><span class="harga">Rp 27.500</span></div>
-        <div class="item"><span class="nama"><b>16GB</b> (7 Hari)</span><span class="harga">Rp 27.500</span></div>
+        <div class="item"><span class="nama"><b>17GB</b> (7 Hari)</span><span class="harga">Rp 27.500</span></div>
         <div class="item"><span class="nama"><b>33GB</b> (7 Hari)</span><span class="harga">Rp 36.500</span></div>
         <div class="item"><span class="nama"><b>15GB</b> (14 Hari)</span><span class="harga">Rp 37.200</span></div>
-        <div class="item"><span class="nama"><b>33GB</b> (14 Hari)</span><span class="harga">Rp 55.000</span></div>
+        <div class="item"><span class="nama"><b>33GB</b> (14 Hari)</span><span class="harga">Rp 54.000</span></div>
         <div class="item"><span class="nama"><b>40GB</b> (14 Hari)</span><span class="harga">Rp 69.500</span></div>
         <div class="item"><span class="nama"><b>7GB</b> (28 Hari)</span><span class="harga">Rp 33.600</span></div>
-        <div class="item"><span class="nama"><b>23GB</b> (28 Hari)</span><span class="harga">Rp 59.500</span></div>
-        <div class="item"><span class="nama"><b>30GB</b> (30 Hari)</span><span class="harga">Rp 69.000</span></div>
+        <div class="item"><span class="nama"><b>23GB</b> (28 Hari)</span><span class="harga">Rp 59.000</span></div>
+        <div class="item"><span class="nama"><b>30GB</b> (28 Hari)</span><span class="harga">Rp 60.500</span></div>
         <div class="item"><span class="nama"><b>45GB</b> (28 Hari)</span><span class="harga">Rp 80.500</span></div>
       </div>
     </div>
@@ -348,7 +342,7 @@
     <div class="kolom">
       <div class="provider">
         <h2>INDOSAT (IM3)</h2>
-        <div class="item"><span class="nama"><b>6GB</b> (5 Hari)</span><span class="harga">Rp 14.800</span></div>
+        <div class="item"><span class="nama"><b>6GB</b> (5 Hari)</span><span class="harga">Rp 14.900</span></div>
         <div class="item"><span class="nama"><b>8GB</b> (2 Hari)</span><span class="harga">Rp 11.500</span></div>
         <div class="item"><span class="nama"><b>10GB</b> (5 Hari)</span><span class="harga">Rp 19.300</span></div>
         <div class="item"><span class="nama"><b>13GB</b> (7 Hari)</span><span class="harga">Rp 23.600</span></div>
@@ -356,9 +350,9 @@
 
       <div class="provider">
         <h2>XL</h2>
-        <div class="item"><span class="nama"><b>6GB</b> (3 Hari)</span><span class="harga">Rp 13.100</span></div>
-        <div class="item"><span class="nama"><b>6GB</b> (7 Hari)</span><span class="harga">Rp 19.300</span></div>
-        <div class="item"><span class="nama"><b>10GB</b> (7 Hari)</span><span class="harga">Rp 24.100</span></div>
+        <div class="item"><span class="nama"><b>7GB</b> (3 Hari)</span><span class="harga">Rp 13.100</span></div>
+        <div class="item"><span class="nama"><b>7.5GB</b> (7 Hari)</span><span class="harga">Rp 19.300</span></div>
+        <div class="item"><span class="nama"><b>14GB</b> (7 Hari)</span><span class="harga">Rp 24.100</span></div>
         <div class="item"><span class="nama"><b>7GB</b> (28 Hari)</span><span class="harga">Rp 33.700</span></div>
         <div class="item"><span class="nama"><b>16GB</b> (28 Hari)</span><span class="harga">Rp 46.200</span></div>
         <div class="item"><span class="nama"><b>20GB</b> (28 Hari)</span><span class="harga">Rp 55.000</span></div>
@@ -368,13 +362,13 @@
       <div class="provider">
         <h2>SMARTFREN</h2>
         <div class="item"><span class="nama"><b>4GB FULL</b> (3 Hari)</span><span class="harga">Rp 10.700</span></div>
-        <div class="item"><span class="nama"><b>6GB FULL</b> (7 Hari)</span><span class="harga">Rp 17.200</span></div>
+        <div class="item"><span class="nama"><b>9GB FULL</b> (7 Hari)</span><span class="harga">Rp 17.700</span></div>
         <div class="item"><span class="nama"><b>Unlimited 1GB</b> (7 Hari)</span><span class="harga">Rp 18.000</span></div>
-        <div class="item"><span class="nama"><b>Unlimited 2GB</b> (7 Hari)</span><span class="harga">Rp 23.200</span></div>
-        <div class="item"><span class="nama"><b>4GB FULL</b> (14 Hari)</span><span class="harga">Rp 20.700</span></div>
+        <div class="item"><span class="nama"><b>Unlimited 2GB</b> (7 Hari)</span><span class="harga">Rp 23.000</span></div>
+        <div class="item"><span class="nama"><b>7GB FULL</b> (14 Hari)</span><span class="harga">Rp 20.700</span></div>
         <div class="item"><span class="nama"><b>7GB FULL</b> (28 Hari)</span><span class="harga">Rp 34.000</span></div>
-        <div class="item"><span class="nama"><b>Unlimited 1GB</b> (28 Hari)</span><span class="harga">Rp 64.000</span></div>
-        <div class="item"><span class="nama"><b>Unlimited 2GB</b> (28 Hari)</span><span class="harga">Rp 85.500</span></div>
+        <div class="item"><span class="nama"><b>Unlimited 1GB</b></span><span class="harga">Rp 64.000</span></div>
+        <div class="item"><span class="nama"><b>Unlimited 2GB</b></span><span class="harga">Rp 85.500</span></div>
       </div>
 
       <div class="provider">
@@ -393,7 +387,6 @@
   <div class="footer">HARGA DAPAT BERUBAH SEWAKTU-WAKTU</div>
 </div>
 
-<!-- MODAL SIMULASI -->
 <div class="modal" id="modalSimulasi">
   <div class="modal-content">
     <div class="modal-header">
@@ -418,9 +411,7 @@
       <button class="btn-tambah" onclick="tambahKeKeranjang()">Tambah ke Keranjang</button>
     </div>
 
-    <div class="keranjang-list" id="listKeranjang">
-      <!-- Item pesanan akan muncul di sini -->
-    </div>
+    <div class="keranjang-list" id="listKeranjang"></div>
 
     <div class="total-box">
       TOTAL: Rp <span id="totalHarga">0</span>
@@ -431,7 +422,6 @@
 <div class="notif" id="notif">Berhasil ditambahkan!</div>
 
 <script>
-// DATABASE HARGA UNTUK SIMULASI
 const database = {
   "Telkomsel": [
     { nama: "7GB 1 Hari", harga: 8600 },
@@ -445,44 +435,44 @@ const database = {
     { nama: "By.U 10GB 5 Hari", harga: 14500 }
   ],
   "3 (Tri)": [
-    { nama: "6GB 1 Hari", harga: 8900 },
+    { nama: "10GB 1 Hari", harga: 8900 },
     { nama: "6GB 3 Hari", harga: 13900 },
     { nama: "10GB 5 Hari", harga: 18700 },
     { nama: "12GB 5 Hari", harga: 20500 },
-    { nama: "15GB 7 Hari", harga: 24100 },
+    { nama: "15GB 7 Hari", harga: 24000 },
     { nama: "10GB 28 Hari", harga: 37000 },
     { nama: "42GB 28 Hari", harga: 84000 },
     { nama: "AON 8GB", harga: 32000 }
   ],
   "Axis": [
-    { nama: "6GB 1 Hari", harga: 8000 },
-    { nama: "7GB 2 Hari", harga: 11600 },
+    { nama: "10GB 1 Hari", harga: 8400 },
+    { nama: "10GB 2 Hari", harga: 11600 },
     { nama: "7GB 3 Hari", harga: 13000 },
-    { nama: "13GB 3 Hari", harga: 18000 },
+    { nama: "13GB 3 Hari", harga: 18500 },
     { nama: "7GB 5 Hari", harga: 14900 },
-    { nama: "9GB 5 Hari", harga: 16700 },
-    { nama: "17GB 5 Hari", harga: 24600 },
+    { nama: "10GB 5 Hari", harga: 16500 },
+    { nama: "17GB 5 Hari", harga: 24800 },
     { nama: "25GB 5 Hari", harga: 27500 },
-    { nama: "16GB 7 Hari", harga: 27500 },
+    { nama: "17GB 7 Hari", harga: 27500 },
     { nama: "33GB 7 Hari", harga: 36500 },
     { nama: "15GB 14 Hari", harga: 37200 },
-    { nama: "33GB 14 Hari", harga: 55000 },
+    { nama: "33GB 14 Hari", harga: 54000 },
     { nama: "40GB 14 Hari", harga: 69500 },
     { nama: "7GB 28 Hari", harga: 33600 },
-    { nama: "23GB 28 Hari", harga: 59500 },
-    { nama: "30GB 30 Hari", harga: 69000 },
+    { nama: "23GB 28 Hari", harga: 59000 },
+    { nama: "30GB 28 Hari", harga: 60500 },
     { nama: "45GB 28 Hari", harga: 80500 }
   ],
   "Indosat (IM3)": [
-    { nama: "6GB 5 Hari", harga: 14800 },
+    { nama: "6GB 5 Hari", harga: 14900 },
     { nama: "8GB 2 Hari", harga: 11500 },
     { nama: "10GB 5 Hari", harga: 19300 },
     { nama: "13GB 7 Hari", harga: 23600 }
   ],
   "XL": [
-    { nama: "6GB 3 Hari", harga: 13100 },
-    { nama: "6GB 7 Hari", harga: 19300 },
-    { nama: "10GB 7 Hari", harga: 24100 },
+    { nama: "7GB 3 Hari", harga: 13100 },
+    { nama: "7.5GB 7 Hari", harga: 19300 },
+    { nama: "14GB 7 Hari", harga: 24100 },
     { nama: "7GB 28 Hari", harga: 33700 },
     { nama: "16GB 28 Hari", harga: 46200 },
     { nama: "20GB 28 Hari", harga: 55000 },
@@ -490,13 +480,13 @@ const database = {
   ],
   "Smartfren": [
     { nama: "4GB FULL 3 Hari", harga: 10700 },
-    { nama: "6GB FULL 7 Hari", harga: 17200 },
+    { nama: "9GB FULL 7 Hari", harga: 17700 },
     { nama: "Unlimited 1GB 7 Hari", harga: 18000 },
-    { nama: "Unlimited 2GB 7 Hari", harga: 23200 },
-    { nama: "4GB FULL 14 Hari", harga: 20700 },
+    { nama: "Unlimited 2GB 7 Hari", harga: 23000 },
+    { nama: "7GB FULL 14 Hari", harga: 20700 },
     { nama: "7GB FULL 28 Hari", harga: 34000 },
-    { nama: "Unlimited 1GB 28 Hari", harga: 64000 },
-    { nama: "Unlimited 2GB 28 Hari", harga: 85500 }
+    { nama: "Unlimited 1GB", harga: 64000 },
+    { nama: "Unlimited 2GB", harga: 85500 }
   ],
   "Kartu Perdana 3GB": [
     { nama: "Telkomsel 3GB", harga: 30000 },
@@ -511,7 +501,6 @@ const database = {
 
 let keranjang = [];
 
-// Inisialisasi Modal dan Dropdown
 function bukaModal() {
   const selectProv = document.getElementById('selectProvider');
   if (selectProv.options.length <= 1) {
@@ -609,8 +598,6 @@ function renderKeranjang() {
   totalEl.innerText = total.toLocaleString('id-ID');
 }
 
-
-// ====== FUNGSI SIMPAN GAMBAR ======
 function downloadImage() {
   const poster = document.getElementById('poster');
   const btn = document.getElementById('btnDownload');
